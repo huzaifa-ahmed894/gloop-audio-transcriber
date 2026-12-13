@@ -1,0 +1,14 @@
+{
+  "name": "gloop",
+  "version": "1.0.0",
+  "description": "Turn a video or audio file into a timestamped transcript you can paste into any AI chat.",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

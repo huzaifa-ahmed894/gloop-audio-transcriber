@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloop – show your AI what you watched</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <filter id="sym" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter>
+  <radialGradient id="disc" cx="32%" cy="26%" r="85%"><stop offset="0" stop-color="#ea6a2f"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#8a2d05"/></radialGradient>
+  <path id="ring" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/>
+  <mask id="holes"><rect width="600" height="600" fill="#fff"/><g fill="#000"><circle cx="450" cy="300" r="62"/><circle cx="375" cy="429.9" r="62"/><circle cx="225" cy="429.9" r="62"/><circle cx="150" cy="300" r="62"/><circle cx="225" cy="170.1" r="62"/><circle cx="375" cy="170.1" r="62"/></g></mask>
+  <symbol id="reelSym" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="290" fill="url(#disc)" mask="url(#holes)"/>
+    <circle cx="300" cy="300" r="286" fill="none" stroke="#6b2203" stroke-width="4" opacity=".55"/>
+    <path d="M36.9 204.2 A280 280 0 0 1 348.6 24.3" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+    <g fill="none" stroke="#6b2203" stroke-width="5" opacity=".5"><circle cx="450" cy="300" r="62"/><circle cx="375" cy="429.9" r="62"/><circle cx="225" cy="429.9" r="62"/><circle cx="150" cy="300" r="62"/><circle cx="225" cy="170.1" r="62"/><circle cx="375" cy="170.1" r="62"/></g>
+    <circle cx="300" cy="300" r="232" fill="none" stroke="#ede6d8" stroke-width="14" stroke-dasharray="2 14.8" opacity=".7"/>
+    <text font-family="JetBrains Mono,monospace" font-weight="500" font-size="25" fill="#ede6d8"><textPath href="#ring" textLength="1636" lengthAdjust="spacing">00:00 00:14 00:26 00:41 01:03 01:18 01:32 01:55 02:10 02:31 </textPath></text>
+    <g fill="#6b2203"><circle cx="429.9" cy="375" r="8"/><circle cx="300" cy="450" r="8"/><circle cx="170.1" cy="375" r="8"/><circle cx="170.1" cy="225" r="8"/><circle cx="300" cy="150" r="8"/><circle cx="429.9" cy="225" r="8"/></g>
+    <g fill="#f4a070" opacity=".7"><circle cx="427.5" cy="372.5" r="2.5"/><circle cx="297.5" cy="447.5" r="2.5"/><circle cx="167.6" cy="372.5" r="2.5"/><circle cx="167.6" cy="222.5" r="2.5"/><circle cx="297.5" cy="147.5" r="2.5"/><circle cx="427.5" cy="222.5" r="2.5"/></g>
+    <circle cx="300" cy="300" r="66" fill="none" stroke="#6b2203" stroke-width="5" opacity=".5"/>
+    <circle cx="300" cy="300" r="50" fill="#12302b"/>
+    <circle cx="300" cy="300" r="50" fill="none" stroke="#ede6d8" stroke-width="3" opacity=".5"/>
+    <path d="M300 300V266M300 300L329.4 317M300 300L270.6 317" stroke="#ede6d8" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+</defs>
+</svg>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+<nav class="nav" id="nav">
+  <a class="logo" href="#" id="logo">Gloop</a>
+  <div class="links" id="links"><i class="ind" id="ind"></i><a href="#sample">Why</a><a href="#facts">What you get</a><a href="#steps">How it works</a></div>
+  <div class="navr"><button class="theme" id="theme" aria-label="Switch light or dark theme">◐</button>
+  <button class="btn small primary" data-open>Open studio</button></div>
+</nav>
+
+<div id="home">
+  <header class="hero" id="hero">
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <canvas class="sym" id="sym" aria-hidden="true"></canvas>
+    <div class="reels" aria-hidden="true"><div class="rl r1"><div class="rot"><svg viewBox="0 0 600 600"><use href="#reelSym"/></svg></div></div><div class="rl r2"><div class="rot"><svg viewBox="0 0 600 600"><use href="#reelSym"/></svg></div></div><div class="rl r3"><div class="rot"><svg viewBox="0 0 600 600"><use href="#reelSym"/></svg></div></div></div>
+    <h1 data-split>Show your AI what you watched.</h1>
+    <div class="cta"><button class="btn primary big" data-open data-magnetic>Transcribe a file</button><a class="btn big" href="#sample">See an example</a></div>
+    <div class="tc" id="tc" aria-hidden="true">00:00:00:00</div>
+    <div class="wave" id="wave" hidden aria-hidden="true"></div>
+  </header>
+
+  <div class="marquee concrete" aria-hidden="true"><div><span>Reels</span><span>Lectures</span><span>Podcasts</span><span>Meetings</span><span>Tutorials</span><span>Interviews</span><span>Reels</span><span>Lectures</span><span>Podcasts</span><span>Meetings</span><span>Tutorials</span><span>Interviews</span></div></div>
+
+  <section class="versus" id="sample">
+    <h2 class="reveal">Your AI can’t watch your video. It can read it.</h2>
+    <div class="cols">
+      <div class="chat reveal">
+        <b class="label">Without Gloop</b>
+        <p class="bubble me">instagram.com/reel/… what is this guy saying?</p>
+        <p class="bubble ai">I can’t watch videos or open this link. Could you describe what happens?</p>
+      </div>
+      <div class="glass tilt reveal" id="tilt">
+        <b class="label l" style="--i:0">With Gloop</b>
+        <p class="l" style="--i:1"><span class="ts">00:00</span>There’s a viral trend right now where people make professional-looking landing pages by adding one accent color.</p>
+        <p class="l note" style="--i:2">[on screen: montage of three-color landing page designs]</p>
+        <p class="l" style="--i:3"><span class="ts">00:14</span>Firstly, make the subject huge. Secondly, use physical textures over digital backgrounds.</p>
+        <p class="l" style="--i:4"><span class="ts">00:26</span>Thirdly, pick three distinct colors: one neutral, one colored, and an accent turned 120 degrees on the wheel.<i class="caret"></i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="facts">
+    <div class="fact reveal"><h3>Every line has a time.</h3><p>A new timestamp every 20 to 40 seconds, so you can tell your AI to look at 02:10.</p></div>
+    <div class="fact reveal"><h3>Speakers stay straight.</h3><p>When more than one person talks, each one is labelled and stays labelled.</p></div>
+    <div class="fact reveal"><h3>The screen counts too.</h3><p>Slides, code and menus are noted in brackets, so nothing visual gets lost.</p></div>
+  </section>
+
+  <section class="stripwrap" id="steps">
+    <h2 class="reveal">Three steps. One file.</h2>
+    <div class="strip concrete reveal">
+      <div class="frame"><h3>Drop a file</h3><p>Any video or audio you’ve saved.</p></div>
+      <div class="frame"><h3>Wait a minute</h3><p>Gemini listens and writes it up.</p></div>
+      <div class="frame"><h3>Copy or save</h3><p>Paste it into a chat, or keep the .md.</p></div>
+    </div>
+  </section>
+
+  <section class="finale concrete">
+    <h2 class="reveal">Drop a file.</h2>
+    <button class="btn primary big" data-open data-magnetic>Open studio</button>
+  </section>
+  <footer>Personal project · files are deleted from Gemini after each run</footer>
+</div>
+
+<main id="tool" class="studio" hidden>
+  <div class="studio-head"><button class="link" id="back">← Back</button><h2>Studio</h2></div>
+  <section id="idle" class="card">
+    <label id="drop" class="drop" tabindex="0" role="button" aria-label="Choose or drop a file">
+      <input id="file" type="file" accept="video/*,audio/*,.mkv,.m4a" hidden>
+      <div class="drop-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <strong>Drop a file here</strong>
+      <span>or click to browse · mp4, mov, webm, mkv, mp3, wav, m4a</span>
+    </label>
+    <div id="picked" class="picked" hidden>
+      <div><b id="fname"></b><small id="fmeta"></small></div>
+      <button class="link" id="clear">Remove</button>
+    </div>
+    <div class="opts">
+      <div class="seg" role="radiogroup" aria-label="Output type">
+        <button class="on" data-mode="visual" role="radio" aria-checked="true">Transcript + visual notes</button>
+        <button data-mode="transcript" role="radio" aria-checked="false">Transcript only</button>
+      </div>
+      <label class="check"><input type="checkbox" id="summary" checked><span></span>Include summary</label>
+    </div>
+    <button class="btn primary wide" id="go" disabled>Transcribe</button>
+    <p class="err" id="err" role="alert" hidden></p>
+  </section>
+  <section id="busy" class="card center" hidden aria-live="polite">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 id="stage">Sending to Gemini</h2>
+    <div class="bar"><div id="fill"></div></div>
+    <p id="pct" class="muted"></p>
+    <button class="btn" id="cancel">Cancel</button>
+  </section>
+  <section id="done" class="card" hidden>
+    <div class="row">
+      <div class="seg" role="tablist"><button class="on" data-view="preview">Preview</button><button data-view="raw">Markdown</button></div>
+      <div class="actions">
+        <button class="btn primary" id="copy"><span id="copyTxt">Copy</span></button>
+        <button class="btn" id="dl">Download .md</button>
+        <button class="btn" id="again">New file</button>
+      </div>
+    </div>
+    <div id="out" class="out"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
